@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { usePortfolio } from '../context/PortfolioContext';
 
 export default function Navbar() {
-  const { data, vars, isAdmin } = usePortfolio();
-  const navigate = useNavigate();
+  const { vars } = usePortfolio();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -83,25 +81,6 @@ export default function Navbar() {
             {link.label}
           </button>
         ))}
-        {isAdmin && (
-          <button
-            onClick={() => navigate('/admin')}
-            style={{
-              padding: '0.4rem 1rem',
-              background: 'var(--accent-teal-dim)',
-              border: '1px solid var(--accent-teal)',
-              borderRadius: 6,
-              color: 'var(--accent-teal)',
-              fontSize: '0.8rem',
-              fontFamily: 'var(--font-mono)',
-              letterSpacing: '0.05em',
-              cursor: 'pointer',
-              transition: 'all 0.2s'
-            }}
-          >
-            Admin Panel
-          </button>
-        )}
       </div>
 
       <button
@@ -148,20 +127,6 @@ export default function Navbar() {
               {link.label}
             </button>
           ))}
-          <button
-            onClick={() => { setMobileOpen(false); navigate('/admin/login'); }}
-            style={{
-              color: 'var(--accent-teal)',
-              fontSize: '1rem',
-              background: 'var(--accent-teal-dim)',
-              border: '1px solid rgba(0,212,170,0.2)',
-              textAlign: 'left', padding: '0.5rem 0.75rem',
-              borderRadius: '8px', marginTop: '0.25rem',
-              cursor: 'pointer', fontFamily: 'var(--font-body)'
-            }}
-          >
-            {'\u2699'} Admin
-          </button>
         </div>
       )}
 

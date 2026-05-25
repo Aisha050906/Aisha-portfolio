@@ -140,7 +140,3 @@ export const defaultData = {
     "Collaborate with international research institutions"
   ]
 };
-
-export const ADMIN_SECRET_CODE = "bio2024";
-export const ADMIN_USERNAME = "admin";
-export const ADMIN_PASSWORD = "aisha@admin123";

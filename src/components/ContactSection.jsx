@@ -1,40 +1,49 @@
 import { usePortfolio } from '../context/PortfolioContext';
 import { useInView } from '../hooks/useInView';
+import contactLinks from '../data/contactLinks.json';
 
 export default function ContactSection() {
   const { vars } = usePortfolio();
   const [ref, inView] = useInView();
 
-  const links = [
-    {
-      label: 'Email',
-      value: vars.personalEmail,
-      href: `mailto:${vars.personalEmail}`,
-      icon: '\u2709\uFE0F',
-      color: 'var(--accent-teal)'
-    },
-    {
-      label: 'LinkedIn',
-      value: vars.personalLinkedin ? vars.personalLinkedin.replace(/^https?:\/\//, '').replace(/\/$/, '') : '',
-      href: vars.personalLinkedin,
-      icon: '\uD83D\uDCBC',
-      color: 'var(--accent-blue)'
-    },
-    {
-      label: 'GitHub',
-      value: vars.personalGithub ? vars.personalGithub.replace(/^https?:\/\//, '').replace(/\/$/, '') : '',
-      href: vars.personalGithub,
-      icon: '\uD83D\uDCBB',
-      color: 'var(--accent-violet)'
-    },
-    {
-      label: 'Instagram',
-      value: vars.personalInstagram ? `@${vars.personalInstagram.split('/').filter(Boolean).pop() || vars.personalInstagram.split('/').filter(Boolean).pop() || ''}` : '',
-      href: vars.personalInstagram,
-      icon: '\uD83D\uDCF8',
-      color: '#f472b6'
-    }
-  ];
+  // Process contact links: filter by enabled and non-empty values
+  const processedLinks = Object.entries(contactLinks)
+    .filter(([_, link]) => link.enabled && link.value && link.value.trim() !== '')
+    .map(([key, link]) => {
+      let displayValue = link.value;
+      let href = link.value;
+
+      if (key === 'email') {
+        href = `mailto:${link.value}`;
+        displayValue = link.value;
+      } else if (key === 'linkedin') {
+        displayValue = link.value.replace(/^https?:\/\//, '').replace(/\/$/, '');
+        href = link.value;
+      } else if (key === 'github') {
+        displayValue = link.value.replace(/^https?:\/\//, '').replace(/\/$/, '');
+        href = link.value;
+      } else if (key === 'instagram') {
+        const username = link.value.split('/').filter(Boolean).pop();
+        displayValue = `@${username}`;
+        href = link.value;
+      } else if (key === 'twitter') {
+        const username = link.value.split('/').filter(Boolean).pop();
+        displayValue = `@${username}`;
+        href = link.value;
+      } else if (key === 'phone') {
+        href = `tel:${link.value.replace(/\D/g, '')}`;
+        displayValue = link.value;
+      }
+
+      return {
+        key,
+        label: link.label,
+        icon: link.icon,
+        color: link.color,
+        value: displayValue,
+        href
+      };
+    });
 
   return (
     <section id="contact" style={{
@@ -63,11 +72,11 @@ export default function ContactSection() {
 
           <div style={{ maxWidth: '700px', margin: '0 auto' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(0.75rem, 2vw, 1rem)', marginBottom: 'clamp(1.5rem, 4vh, 3rem)' }}>
-              {links.map((link, i) => link.value && (
+              {processedLinks.map((link, i) => (
                 <a
-                  key={i}
+                  key={link.key}
                   href={link.href}
-                  target={link.label !== 'Email' ? '_blank' : undefined}
+                  target={link.key !== 'email' && link.key !== 'phone' ? '_blank' : undefined}
                   rel="noreferrer"
                   style={{
                     display: 'flex', alignItems: 'center', gap: '1rem',

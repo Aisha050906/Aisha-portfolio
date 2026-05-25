@@ -1,0 +1,44 @@
+{
+  "email": {
+    "label": "Email",
+    "icon": "✉️",
+    "color": "var(--accent-teal)",
+    "enabled": true,
+    "value": "aishajsr05@gmail.com"
+  },
+  "linkedin": {
+    "label": "LinkedIn",
+    "icon": "💼",
+    "color": "var(--accent-blue)",
+    "enabled": true,
+    "value": "https://www.linkedin.com/in/aisha-kumari-62663a371?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+  },
+  "github": {
+    "label": "GitHub",
+    "icon": "💻",
+    "color": "var(--accent-violet)",
+    "enabled": true,
+    "value": "https://github.com/aishakumari"
+  },
+  "instagram": {
+    "label": "Instagram",
+    "icon": "📸",
+    "color": "#f472b6",
+    "enabled": true,
+    "value": "https://instagram.com/aishakumari"
+  },
+  "twitter": {
+    "label": "Twitter",
+    "icon": "𝕏",
+    "color": "var(--accent-blue)",
+    "enabled": false,
+    "value": ""
+  },
+  "phone": {
+    "label": "Phone",
+    "icon": "📱",
+    "color": "var(--accent-teal)",
+    "enabled": false,
+    "value": ""
+  }
+}
