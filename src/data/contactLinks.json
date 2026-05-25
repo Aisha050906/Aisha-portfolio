@@ -18,13 +18,13 @@
     "icon": "💻",
     "color": "var(--accent-violet)",
     "enabled": true,
-    "value": "https://github.com/aishakumari"
+    "value": "https://github.com/Aisha050906"
   },
   "instagram": {
     "label": "Instagram",
     "icon": "📸",
     "color": "#f472b6",
-    "enabled": true,
+    "enabled": false,
     "value": "https://instagram.com/aishakumari"
   },
   "twitter": {
